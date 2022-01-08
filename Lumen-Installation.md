@@ -9,7 +9,11 @@ composer require babenkoivan/elastic-scout-driver-plus
 
 * Register container bindings under the _Register Container Bindings_ section in **bootstrap/app.php** 
 ```
+foreach ((new ElasticScoutDriverPlus\ServiceProvider($app))->bindings as $abstract => $concrete) {
+    $app->bind($abstract, $concrete);
+}
+
 $app->extend(ElasticScoutDriver\Engine::class, function (Laravel\Scout\Engines\Engine $engine) use ($app) {
-    return $app->make(ElasticScoutDriverPlus\Decorators\EngineDecorator::class, compact('engine'));
+    return $app->make(ElasticScoutDriverPlus\Engine::class, compact('engine'));
 });
 ```
